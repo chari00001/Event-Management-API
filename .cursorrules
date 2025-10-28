@@ -1,0 +1,43 @@
+# Event Management Proje Kuralları
+
+## Proje Yapısı
+Bu proje "Package by Layer" mimarisi kullanmaktadır. Paketler şu şekilde organize edilmiştir:
+
+- `com.example.event_management.entity` - JPA Entity sınıfları
+- `com.example.event_management.enum` - Enum sınıfları
+- `com.example.event_management.repository` - Spring Data Repository arayüzleri
+- `com.example.event_management.dto` - Request ve Response DTO sınıfları
+- `com.example.event_management.service` - Business logic katmanı
+- `com.example.event_management.controller` - REST Controller sınıfları
+- `com.example.event_management.exception` - Exception handling sınıfları
+- `com.example.event_management.config` - Konfigürasyon sınıfları
+
+## Kod Standartları
+
+### Lombok Kullanımı
+- Entity ve DTO sınıflarında boilerplate kod azaltmak için Lombok annotations kullanılır
+- `@Getter`, `@Setter`, `@NoArgsConstructor`, `@AllArgsConstructor`, `@Builder` annotation'ları tercih edilir
+
+### Logging
+- Tüm service metodlarında SLF4J Logger kullanılır
+- INFO seviyesinde önemli işlemler loglanır
+- ERROR seviyesinde hatalar loglanır
+
+### Validation
+- DTO sınıflarında Jakarta Bean Validation annotation'ları kullanılır
+- Controller metodlarında `@Valid` annotation'ı ile validation kontrol edilir
+
+### Exception Handling
+- `GlobalExceptionHandler` ile merkezi exception handling yapılır
+- ResourceNotFound durumları için `ResourceNotFoundException` kullanılır
+- Validation hataları için otomatik hata mesajları döndürülür
+
+## Database Migrations
+- Flyway migration dosyaları `src/main/resources/db/migration/` dizininde bulunur
+- Migration dosya isimleri `V{versiyon}__{açıklama}.sql` formatında olmalıdır
+
+## Test Standartları
+- Sadece Service katmanı için Unit Test yazılır
+- Mockito ve JUnit 5 kullanılır
+- Test dosyaları ilgili service ile aynı package yapısında `src/test` dizininde bulunur
+
