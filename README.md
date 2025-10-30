@@ -48,6 +48,18 @@ mvn spring-boot:run
 
 **Web Arayüzü**: http://localhost:8080
 
+## Test
+
+Service katmanı unit testlerini çalıştırmak için:
+
+```bash
+# Tüm testleri çalıştır
+mvn test
+
+# Sadece service testlerini çalıştır
+mvn test -Dtest='*ServiceTest'
+```
+
 ## Mimari
 
 Package by Layer yapısı:

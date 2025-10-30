@@ -70,7 +70,6 @@ class EventServiceTest {
     
     @Test
     void testCreateEvent() {
-        when(performerRepository.findAllById(anyList())).thenReturn(new ArrayList<>());
         when(eventRepository.save(any(Event.class))).thenReturn(event);
         
         EventResponseDto response = eventService.createEvent(eventRequestDto);
@@ -116,7 +115,6 @@ class EventServiceTest {
     @Test
     void testUpdateEvent_Success() {
         when(eventRepository.findById(1L)).thenReturn(Optional.of(event));
-        when(performerRepository.findAllById(anyList())).thenReturn(new ArrayList<>());
         when(eventRepository.save(any(Event.class))).thenReturn(event);
         
         eventRequestDto.setName("Updated Concert");
